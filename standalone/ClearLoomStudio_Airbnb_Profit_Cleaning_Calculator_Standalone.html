@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airbnb True Profit &amp; Cleaning Gap Calculator | ClearLoomStudio</title>
+  <style>
+/* ClearLoomStudio Editorial Design Tokens & Responsive Calculator Styles */
+:root {
+  --bg-alabaster: #F7F4EE;
+  --bg-linen: #ECE6DA;
+  --bg-card: #FFFFFF;
+  --forest: #1E352F;
+  --forest-deep: #142621;
+  --sage: #6E8B7A;
+  --sage-tint: #DCE6DF;
+  --terracotta: #C56B4B;
+  --terracotta-tint: #F6E5DE;
+  --soft-gold: #F4EBDC;
+  --stone: #D6CFC2;
+  --ink: #222524;
+  --muted: #5C6360;
+  --shadow-soft: 0 12px 32px rgba(30, 53, 47, 0.08);
+  --radius-lg: 14px;
+  --radius-md: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--bg-alabaster);
+  color: var(--ink);
+  font-family: "Segoe UI", "Calibri", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+}
+
+.topbar {
+  background: var(--forest);
+  color: var(--bg-alabaster);
+  border-bottom: 4px solid var(--terracotta);
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--terracotta);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--bg-linen);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--bg-alabaster);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-pill:hover,
+.nav-pill.active {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #FFFFFF;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 24px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  background: var(--sage-tint);
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  color: var(--forest);
+  margin-top: 0;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 15.5px;
+  margin: 0 0 18px;
+  max-width: 78ch;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.calc-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.tool-grid > *,
+.calc-layout > *,
+.kpi-grid > * {
+  min-width: 0;
+}
+
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-soft);
+  min-width: 0;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--bg-linen);
+}
+
+.panel-header h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.field-group {
+  margin-bottom: 14px;
+}
+
+.field-row-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 5px;
+}
+
+.hint {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+input[type="number"],
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--stone);
+  border-radius: 8px;
+  background: var(--soft-gold);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="number"]:focus,
+select:focus {
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
+  border-color: var(--forest);
+}
+
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  background: var(--soft-gold);
+  border: 1.5px solid var(--stone);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.toggle-wrap input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--forest);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: #B05B3D;
+}
+
+.btn-secondary {
+  background: var(--bg-linen);
+  color: var(--forest);
+  border-color: var(--stone);
+}
+
+.btn-secondary:hover {
+  background: #E2DACB;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi {
+  background: var(--bg-card);
+  border: 1px solid var(--stone);
+  border-left: 5px solid var(--forest);
+  border-radius: var(--radius-md);
+  padding: 14px 14px 12px;
+}
+
+.kpi.accent {
+  border-left-color: var(--terracotta);
+}
+
+.kpi .lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.kpi .val {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi.accent .val {
+  color: var(--terracotta);
+}
+
+.alert-box {
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border: 1.5px solid var(--stone);
+  font-size: 14px;
+}
+
+.alert-warn {
+  background: var(--terracotta-tint);
+  border-color: var(--terracotta);
+  color: #6B2A18;
+}
+
+.alert-ok {
+  background: var(--sage-tint);
+  border-color: var(--sage);
+  color: var(--forest);
+}
+
+.chart-box {
+  background: var(--bg-alabaster);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.chart-box h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  background: var(--forest);
+  color: #FFFFFF;
+  text-align: left;
+  padding: 9px 10px;
+  font-size: 12px;
+}
+
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--bg-linen);
+}
+
+.num {
+  text-align: right;
+  font-weight: 700;
+}
+
+.funnel-cta {
+  margin-top: 22px;
+  background: linear-gradient(135deg, #1E352F 0%, #2B4C43 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  border-top: 4px solid var(--terracotta);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.funnel-cta h3 {
+  color: #FFFFFF;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.funnel-cta p {
+  margin: 0;
+  color: var(--bg-linen);
+  font-size: 14px;
+  max-width: 62ch;
+}
+
+.price-badge {
+  display: inline-block;
+  background: var(--soft-gold);
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.footer {
+  text-align: center;
+  padding: 22px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--stone);
+  margin-top: 32px;
+}
+
+@media (max-width: 960px) {
+  .calc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tool-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 16px 12px 32px;
+  }
+  .hero-card,
+  .panel {
+    padding: 16px;
+  }
+  .field-row-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .topbar-inner {
+    padding: 12px;
+  }
+  .nav-pill {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    min-height: 40px;
+  }
+}
+
+@media print {
+  .topbar, .no-print, .funnel-cta {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+  }
+  .panel {
+    box-shadow: none;
+    border-color: #CCCCCC;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="https://www.etsy.com/shop/ClearLoomStudio" target="_blank" rel="noopener">
+        <span class="brand-badge">CL</span>
+        <span>
+          <span class="brand-title">ClearLoomStudio</span><br>
+          <span class="brand-sub">Airbnb True Profit &amp; Cleaning Gap Calculator</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <span class="nav-pill active">Standalone Airbnb Calculator</span>
+        <a class="nav-pill" id="nav-shop" href="https://www.etsy.com/shop/ClearLoomStudio" target="_blank" rel="noopener">Visit ClearLoomStudio on Etsy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <span class="hero-eyebrow">Free Host Profit Audit   |   Live Browser Math</span>
+      <h1>Airbnb True Profit &amp; Cleaning Gap Calculator</h1>
+      <p class="lead">Enter your nightly rate, guest cleaning fee, actual cleaner invoice, and fixed monthly bills. Spot silent turnover cash leaks and see the exact occupancy nights required to break even.</p>
+    </section>
+
+    <section class="calc-layout">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Property Inputs (Gold Editable Fields)</h2>
+          <button class="btn btn-secondary" type="button" id="btn-reset">Reset Sample</button>
+        </div>
+
+        <div class="field-group field-row-2">
+          <div>
+            <label for="currency">Currency Symbol</label>
+            <select id="currency">
+              <option value="$">USD / AUD / CAD ($)</option>
+              <option value="£">GBP (£)</option>
+              <option value="€">EUR (€)</option>
+            </select>
+          </div>
+          <div>
+            <label for="hostFeePct">Platform Host Fee (%)</label>
+            <input type="number" id="hostFeePct" value="3.0" min="0" max="25" step="0.5">
+          </div>
+        </div>
+
+        <div class="field-group field-row-2">
+          <div>
+            <label for="nightlyRate">Average Nightly Rate</label>
+            <input type="number" id="nightlyRate" value="225" min="10" step="5">
+          </div>
+          <div>
+            <label for="bookedNights">Booked Nights / Month</label>
+            <input type="number" id="bookedNights" value="18" min="0" max="31" step="1">
+          </div>
+        </div>
+
+        <div class="field-group field-row-2">
+          <div>
+            <label for="cleanFeeGuest">Guest Cleaning Fee Charged</label>
+            <input type="number" id="cleanFeeGuest" value="130" min="0" step="5">
+          </div>
+          <div>
+            <label for="cleanCostActual">Actual Cleaner Cost / Stay</label>
+            <input type="number" id="cleanCostActual" value="165" min="0" step="5">
+          </div>
+        </div>
+
+        <div class="field-group field-row-2">
+          <div>
+            <label for="turnovers">Guest Stays / Month</label>
+            <input type="number" id="turnovers" value="6" min="0" max="31" step="1">
+          </div>
+          <div>
+            <label for="fixedMonthly">Fixed Monthly Property Costs <span class="hint">(mortgage, power, wifi)</span></label>
+            <input type="number" id="fixedMonthly" value="2450" min="0" step="50">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="suppliesMonthly">Monthly Supplies &amp; Maintenance Reserve</label>
+          <input type="number" id="suppliesMonthly" value="180" min="0" step="10">
+        </div>
+
+        <div class="btn-row no-print">
+          <button class="btn btn-secondary" type="button" id="btn-print">Print Summary</button>
+          <button class="btn btn-secondary" type="button" id="btn-copy">Copy Share Link</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="lbl">Gross Booking Payout</div>
+            <div class="val" id="kpi-gross">$0</div>
+          </div>
+          <div class="kpi accent">
+            <div class="lbl">Monthly Cleaning Gap</div>
+            <div class="val" id="kpi-cleangap">$0</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Net Monthly Profit</div>
+            <div class="val" id="kpi-net">$0</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Breakeven Nights</div>
+            <div class="val" id="kpi-be">0</div>
+          </div>
+        </div>
+
+        <div id="cleaning-alert" class="alert-box alert-warn"></div>
+
+        <div class="panel">
+          <div class="chart-box">
+            <h3>Monthly Cash Breakdown (Gross Revenue vs Costs vs True Profit)</h3>
+            <div id="svg-wrap"></div>
+          </div>
+
+          <table>
+            <thead>
+              <tr><th>Line Item</th><th class="num">Monthly Amount</th><th class="num">% of Gross</th></tr>
+            </thead>
+            <tbody id="ledger-body"></tbody>
+          </table>
+        </div>
+
+        <section class="funnel-cta">
+          <div>
+            <span class="price-badge" id="cta-badge">50% Launch Sale</span>
+            <h3 id="cta-title">Track Multi Property Turnovers &amp; Tax Deductions Automatically</h3>
+            <p>Ready to track every stay all year? Upgrade to the ClearLoomStudio 6 Tab Airbnb Host Profit &amp; Tax Workbook for Excel and Google Sheets with Booking Log, Cleaning Gap Tracker, and Schedule E Tax Summary.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" id="cta-link" href="https://www.etsy.com/au/listing/4622507596/airbnb-bookkeeping-spreadsheet-short" target="_blank" rel="noopener">Unlock Full Workbook</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ClearLoomStudio Free Owner Tools   |   Estimates only; verify tax filings with your licensed accountant.
+  </footer>
+
+  <script>
+/* ClearLoomStudio Verified Catalog & Share and Save Funnel Links */
+window.CLEARLOOM_LINKS = {
+  shopUrl: "https://www.etsy.com/shop/ClearLoomStudio",
+  shareSaveTag: "?ref=share_save_calc",
+  products: {
+    airbnb: {
+      name: "Airbnb & STR Host Profit and Tax Tracker",
+      priceSale: "AU$14.99",
+      priceReg: "AU$29.98",
+      badge: "50% Launch Sale",
+      url: "https://www.etsy.com/au/listing/4622507596/airbnb-bookkeeping-spreadsheet-short",
+      ctaLabel: "Unlock Full 6 Tab Airbnb Profit & Tax Workbook"
+    },
+    remodel: {
+      name: "Home Renovation Budget & Contractor Hub",
+      priceSale: "AU$14.99",
+      priceReg: "AU$29.98",
+      badge: "50% Launch Sale",
+      url: "https://www.etsy.com/au/listing/4622526717/home-renovation-budget-spreadsheet",
+      ctaLabel: "Unlock Full 8 Zone Remodel & Bid Ranker Workbook"
+    },
+    vault: {
+      name: "Property & Business 3 in 1 Financial Vault",
+      priceSale: "AU$29.99",
+      priceReg: "AU$59.98",
+      badge: "Save 50% Bundle",
+      url: "https://www.etsy.com/au/listing/4629556019/property-business-financial-vault-bundle",
+      ctaLabel: "See All 3 Pro Financial Suites Together"
+    },
+    adhdKids: {
+      name: "ADHD Kids Visual Routine & Reward Planner",
+      priceSale: "AU$9.99",
+      priceReg: "AU$19.98",
+      badge: "50% Launch Sale",
+      url: "https://www.etsy.com/au/listing/4622540111/adhd-kids-routine-chart-printable-visual",
+      ctaLabel: "Unlock Full 16 Page Kids Routine + A3 Chart"
+    },
+    sinterklaas: {
+      name: "Sinterklaas Pakjesavond Spellen & Escape Room",
+      priceSale: "AU$9.99",
+      priceReg: "AU$19.98",
+      badge: "50% Launch Sale",
+      url: "https://www.etsy.com/au/listing/4624349919/sinterklaas-spellen-bundel-pakjesavond",
+      ctaLabel: "Ontgrendel Volledige 26 Paginas A4 Bundel"
+    },
+    christmas: {
+      name: "Christmas Family Escape Room & Party Games Bundle",
+      priceSale: "AU$9.99",
+      priceReg: "AU$19.98",
+      badge: "50% Launch Sale",
+      url: "https://www.etsy.com/au/listing/4628593349/christmas-family-escape-room-printable",
+      ctaLabel: "Unlock Full 6 Puzzle Escape + 5 Party Games"
+    }
+  }
+};
+
+  </script>
+  <script>
+    (function () {
+      var L = window.CLEARLOOM_LINKS;
+      if (L && L.products && L.products.airbnb) {
+        var p = L.products.airbnb;
+        document.getElementById("nav-shop").href = L.shopUrl;
+        document.getElementById("cta-badge").textContent = p.badge + "   |   " + p.priceSale + " (Reg. " + p.priceReg + ")";
+        document.getElementById("cta-link").textContent = p.ctaLabel;
+        document.getElementById("cta-link").href = p.url + (L.shareSaveTag || "");
+      }
+
+      var ids = ["currency", "hostFeePct", "nightlyRate", "bookedNights", "cleanFeeGuest", "cleanCostActual", "turnovers", "fixedMonthly", "suppliesMonthly"];
+      var defaults = { currency: "$", hostFeePct: 3.0, nightlyRate: 225, bookedNights: 18, cleanFeeGuest: 130, cleanCostActual: 165, turnovers: 6, fixedMonthly: 2450, suppliesMonthly: 180 };
+
+      function fmtMoney(sym, val) {
+        var rounded = Math.round(val);
+        var absTxt = sym + Math.abs(rounded).toLocaleString("en-US");
+        return rounded < 0 ? ("(" + absTxt + ")") : absTxt;
+      }
+
+      function num(id) {
+        var v = parseFloat(document.getElementById(id).value);
+        return isNaN(v) ? 0 : Math.max(0, v);
+      }
+
+      function renderChart(sym, items) {
+        var w = 680, h = 210, padL = 62, padR = 16, padT = 18, padB = 38;
+        var maxV = Math.max.apply(null, items.map(function (it) { return Math.abs(it.val); }).concat([100]));
+        var plotW = w - padL - padR;
+        var plotH = h - padT - padB;
+        var colW = plotW / items.length;
+        var out = ['<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block">'];
+        for (var g = 0; g <= 4; g++) {
+          var gy = padT + (plotH * g / 4);
+          var tick = maxV * (1 - g / 4);
+          out.push('<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#ECE6DA" stroke-width="1"/>');
+          out.push('<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" font-size="10.5" text-anchor="end" fill="#5C6360">' + fmtMoney(sym, tick) + '</text>');
+        }
+        items.forEach(function (it, idx) {
+          var bw = colW * 0.56;
+          var bx = padL + idx * colW + (colW - bw) / 2;
+          var bh = Math.max(4, (Math.abs(it.val) / maxV) * plotH);
+          var by = padT + plotH - bh;
+          out.push('<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + it.color + '"/>');
+          out.push('<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (h - 14) + '" font-size="11" font-weight="600" text-anchor="middle" fill="#222524">' + it.label + '</text>');
+        });
+        out.push("</svg>");
+        document.getElementById("svg-wrap").innerHTML = out.join("");
+      }
+
+      function compute() {
+        var sym = document.getElementById("currency").value;
+        var hostFeePct = num("hostFeePct") / 100;
+        var rate = num("nightlyRate");
+        var nights = num("bookedNights");
+        var cleanGuest = num("cleanFeeGuest");
+        var cleanCost = num("cleanCostActual");
+        var turns = num("turnovers");
+        var fixed = num("fixedMonthly");
+        var supplies = num("suppliesMonthly");
+
+        var nightRev = rate * nights;
+        var guestCleanRev = cleanGuest * turns;
+        var gross = nightRev + guestCleanRev;
+        var platformFee = gross * hostFeePct;
+        var totalCleaner = cleanCost * turns;
+        var cleanGap = totalCleaner - guestCleanRev;
+        var totalExpenses = platformFee + totalCleaner + fixed + supplies;
+        var netProfit = gross - totalExpenses;
+        var marginPct = gross > 0 ? (netProfit / gross) * 100 : 0;
+
+        var netPerNightAfterFee = rate * (1 - hostFeePct);
+        var cashNeededAfterClean = fixed + supplies + Math.max(0, cleanGap);
+        var beNights = netPerNightAfterFee > 0 ? Math.ceil(cashNeededAfterClean / netPerNightAfterFee) : 0;
+
+        document.getElementById("kpi-gross").textContent = fmtMoney(sym, gross);
+        document.getElementById("kpi-cleangap").textContent = cleanGap > 0 ? (fmtMoney(sym, cleanGap) + " Leak") : (fmtMoney(sym, Math.abs(cleanGap)) + " Buffer");
+        document.getElementById("kpi-net").textContent = fmtMoney(sym, netProfit);
+        document.getElementById("kpi-be").textContent = beNights + " / 30";
+
+        var alertEl = document.getElementById("cleaning-alert");
+        if (cleanGap > 0) {
+          alertEl.className = "alert-box alert-warn";
+          alertEl.textContent = "Cleaning Gap Warning: Your cleaner invoices exceed guest cleaning fees by " + fmtMoney(sym, cleanCost - cleanGuest) + " per turnaround (" + fmtMoney(sym, cleanGap) + " every month across " + turns + " stays). Raise your guest cleaning fee toward " + fmtMoney(sym, cleanCost) + " to protect margin.";
+        } else {
+          alertEl.className = "alert-box alert-ok";
+          alertEl.textContent = "Cleaning Covered: Guest cleaning fees cover cleaner invoices cleanly. Estimated net take home margin is " + marginPct.toFixed(1) + "%.";
+        }
+
+        renderChart(sym, [
+          { label: "Gross", val: gross, color: "#1E352F" },
+          { label: "Cleaners", val: totalCleaner, color: "#C56B4B" },
+          { label: "Fixed Bills", val: fixed + supplies + platformFee, color: "#6E8B7A" },
+          { label: "Net Cash", val: netProfit, color: netProfit >= 0 ? "#1E352F" : "#A6322E" }
+        ]);
+
+        var rows = [
+          ["Nightly Booking Revenue", nightRev],
+          ["Guest Cleaning Fees Collected", guestCleanRev],
+          ["Platform Host Fees", platformFee],
+          ["Cleaner Payouts", totalCleaner],
+          ["Fixed Monthly Mortgage & Utilities", fixed],
+          ["Supplies & Maintenance Reserve", supplies],
+          ["Net Monthly Take Home Cash", netProfit]
+        ];
+        document.getElementById("ledger-body").innerHTML = rows.map(function (r, i) {
+          var pct = gross > 0 ? (r[1] / gross * 100).toFixed(1) + "%" : "0.0%";
+          var bold = i === rows.length - 1 ? "font-weight:800;background:#DCE6DF;" : "";
+          return '<tr style="' + bold + '"><td>' + r[0] + '</td><td class="num">' + fmtMoney(sym, r[1]) + '</td><td class="num">' + pct + '</td></tr>';
+        }).join("");
+      }
+
+      if (window.location.hash.length > 1) {
+        try {
+          var p = new URLSearchParams(window.location.hash.slice(1));
+          ids.forEach(function (k) {
+            if (p.has(k)) document.getElementById(k).value = p.get(k);
+          });
+        } catch (e) {}
+      }
+
+      ids.forEach(function (id) {
+        document.getElementById(id).addEventListener("input", compute);
+        document.getElementById(id).addEventListener("change", compute);
+      });
+      document.getElementById("btn-reset").addEventListener("click", function () {
+        ids.forEach(function (id) { document.getElementById(id).value = defaults[id]; });
+        compute();
+      });
+      document.getElementById("btn-print").addEventListener("click", function () { window.print(); });
+      document.getElementById("btn-copy").addEventListener("click", function () {
+        var qs = ids.map(function (id) { return encodeURIComponent(id) + "=" + encodeURIComponent(document.getElementById(id).value); }).join("&");
+        window.location.hash = qs;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).catch(function () {});
+        }
+        document.getElementById("btn-copy").textContent = "Scenario Link Copied";
+        setTimeout(function () { document.getElementById("btn-copy").textContent = "Copy Share Link"; }, 2000);
+      });
+
+      compute();
+    })();
+  </script>
+</body>
+</html>
