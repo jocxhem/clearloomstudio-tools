@@ -59,17 +59,23 @@ html, body {
 }
 
 .brand-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  background: var(--terracotta);
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-family: Georgia, serif;
-  font-weight: 700;
-  font-size: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #1E3A2F;
+  border: 1.5px solid rgba(216, 201, 174, 0.34);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.brand-badge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .brand-title {
